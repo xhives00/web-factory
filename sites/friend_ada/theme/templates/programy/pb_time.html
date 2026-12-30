@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n l10n %}
 {% block title %}{% trans "Výpočet stáří U–Th–Pb systému" %} — Vladimír Strunga{% endblock %}
 
 {% block extra_head %}
@@ -10,90 +10,322 @@
 {% endblock %}
 
 {% block content %}
-<div class="wrap programy-page">
+<div class="wrap programy-page calc">
   <div class="section-head"><span class="num">06</span><h2>{% trans "Programy" %}</h2></div>
   <p class="mk" style="font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--accent); letter-spacing:.06em;">{% trans "VÝPOČETNÍ NÁSTROJ" %}</p>
   <h3 style="font-family:'Fraunces',serif; font-weight:560; font-size:1.3rem; margin-top:6px;">Total-lead age determination in U-Th-Pb radiogenic system</h3>
+  <p class="calc-intro">{% trans "Ze dnešních obsahů uranu, thoria a olova spočítá, jak dlouho se olovo v minerálu hromadí, a jakou alfa dávku minerál za tu dobu obdržel." %}</p>
 
-  <form method="post" class="card tool-form">
-    {% csrf_token %}
-    {{ form.as_p }}
+  <form method="get" action="{{ request.path }}#vysledek" class="card tool-form calc-form" id="vypocet">
+    <div class="calc-fields">
+      {% for field in form %}
+      <p>
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<span class="calc-fielderr">{{ e }}</span>{% endfor %}
+      </p>
+      {% endfor %}
+    </div>
+    <p class="calc-hint">{% trans "Zadávají se obsahy prvků (ne oxidů), všechny tři ve stejné jednotce. Na stáří nemá volba jednotky vliv, na alfa dávku ano." %}</p>
     <button type="submit" class="tool-link" style="border:1px solid var(--accent); background:none; cursor:pointer;">{% trans "Spočítat" %}</button>
   </form>
 
-  {% if out %}
-    <div class="card">
-      <strong>{% trans "Výsledek:" %}</strong>
-      <div>{{ out }} {% trans "let" %}</div>
-      {% if out_ma %}<div>{{ out_ma|floatformat:3 }} Ma</div>{% endif %}
-    </div>
-  {% endif %}
-
-  {% if samples %}
-    <div class="card">
-      <label><strong>{% trans "Posun v čase:" %}</strong> <span id="tLabel"></span></label>
-      <input id="tSlider" type="range"
-             min="0"
-             max="{{ samples|length|add:'-1' }}"
-             value="0"
-             style="width:100%">
-
-      <table border="1" cellpadding="6" style="margin-top:10px; width:100%">
-        <tr>
-          <th>{% trans "t (roky)" %}</th>
-          <th>t (Ma)</th>
-          <th>{% trans "result" %}</th>
-          <th>Pb_target</th>
-          <th>{% trans "result / target" %}</th>
-        </tr>
-        <tr>
-          <td id="tYears"></td>
-          <td id="tMa"></td>
-          <td id="res"></td>
-          <td id="target"></td>
-          <td id="ratio"></td>
-        </tr>
-      </table>
-      <label>{% trans "zdroj:" %} https://doi.org/10.1016/0012-821X(77)90060-7<span id="tLabel"></span></label>
-    </div>
-
-    <script>
-      const YEARS_LABEL = "{% trans 'let' %}";
-      const samples = {{ samples|safe }};
-      const pbTarget = {{ Pb_atoms|safe }};
-
-      const slider = document.getElementById("tSlider");
-      const tLabel = document.getElementById("tLabel");
-      const tYears = document.getElementById("tYears");
-      const tMa = document.getElementById("tMa");
-      const res = document.getElementById("res");
-      const target = document.getElementById("target");
-      const ratio = document.getElementById("ratio");
-
-      function update(idx) {
-        const s = samples[idx];
-        const years = Number(s.t);
-        const ma = years / 1e6;
-        const r = Number(s.result);
-        const t = Number(pbTarget);
-
-        tLabel.textContent = years.toExponential(6) + " " + YEARS_LABEL;
-        tYears.textContent = years.toExponential(6);
-        tMa.textContent = ma.toFixed(6);
-        res.textContent = r.toExponential(6);
-        target.textContent = t.toExponential(6);
-        ratio.textContent = (r / t).toFixed(6);
-      }
-
-      slider.addEventListener("input", () => update(Number(slider.value)));
-      update(0);
-    </script>
-  {% endif %}
-
   {% if err %}
-    <div class="card">
+    <div class="card calc-error" role="alert">
       <strong>{% trans "Chyba:" %}</strong> {{ err }}
     </div>
   {% endif %}
+
+  {% if result %}
+    {# ---------- headline ---------- #}
+    <div class="card calc-result" id="vysledek">
+      <p class="calc-label">{% trans "Stáří" %}</p>
+      <p class="calc-hero">{{ result.age.value|floatformat:result.age.decimals }} <span class="calc-hero-unit">{{ result.age.unit }}</span></p>
+      <p class="calc-plain">
+        {% if result.t_years >= 1000 %}{% blocktrans with n=result.age.plain_value|floatformat:result.age.plain_decimals unit=result.age.plain_unit %}tedy asi {{ n }} {{ unit }}{% endblocktrans %}{% endif %}{% if result.age.period and result.t_years > 0 and not result.age.older_than_earth %}{% if result.t_years >= 1000 %} · {% endif %}{% trans "období:" %} {{ result.age.period }}{% if result.age.era %} ({{ result.age.era }}){% endif %}{% endif %}
+      </p>
+      {% if result.age.older_than_earth %}
+        <p class="calc-warn" role="status"><span aria-hidden="true">⚠</span> {% trans "Vychází víc, než je stáří Země (4 567 Ma). Zkontrolujte vstupní hodnoty — nejspíš je v minerálu i neradiogenní olovo, nebo nesedí jednotky." %}</p>
+      {% elif result.t_years == 0 %}
+        <p class="calc-plain">{% trans "Bez olova vychází nulové stáří — hodiny se ještě nerozběhly." %}</p>
+      {% endif %}
+
+      {% if result.t_years > 0 and not result.age.older_than_earth %}
+      <div class="calc-strip" aria-hidden="true">
+        <div class="calc-strip-bar" id="stripBar">
+          {% for era in eras %}<span class="calc-strip-seg" data-base="{{ era.base|unlocalize }}"><i>{{ era.name }}</i></span>{% endfor %}
+          <b class="calc-strip-pin" id="stripPin"></b>
+        </div>
+        <div class="calc-strip-axis"><span>{% trans "vznik Země · 4 567 Ma" %}</span><span>{% trans "dnes" %}</span></div>
+      </div>
+      <p class="calc-note">{% trans "Pruh je celá historie Země v lineárním měřítku; značka ukazuje, kam vypočtené stáří spadá." %}</p>
+      {% endif %}
+    </div>
+
+    {% if result.t_years > 0 %}
+    {# ---------- dose + where the lead came from ---------- #}
+    <div class="calc-tiles">
+      <div class="card calc-tile">
+        <p class="calc-label">{% trans "Alfa dávka za tu dobu" %} · D<sub>α</sub></p>
+        <p class="calc-stat"><span data-sci="{{ result.dose|unlocalize }}"></span> <span class="calc-stat-unit">α/g</span></p>
+        <p class="calc-note"><span data-sci="{{ result.dose|unlocalize }}" data-div="1000"></span> α/mg — {% trans "počet alfa přeměn v gramu (miligramu) minerálu od jeho vzniku." %}</p>
+      </div>
+      <div class="card calc-tile">
+        <p class="calc-label">{% trans "Z čeho olovo vzniklo" %}</p>
+        <div class="calc-seg" id="segBar" role="img" aria-label="{% trans 'Podíl olova vzniklého z jednotlivých mateřských izotopů' %}"></div>
+        <ul class="calc-legend" id="segLegend"></ul>
+      </div>
+    </div>
+
+    {# ---------- evolution in time ---------- #}
+    <div class="card calc-time">
+      <p class="calc-label">{% trans "Vývoj v čase" %}</p>
+      <p class="calc-note" style="margin-top:2px;">{% trans "Posuňte jezdcem (nebo táhněte po grafu) od vzniku minerálu po dnešek a sledujte, jak ubývá uran a thorium a přibývá olovo a dávka." %}</p>
+
+      <label class="calc-slider-label" for="tSlider">{% trans "Posun v čase:" %} <strong id="tLabel"></strong></label>
+      <input id="tSlider" type="range" min="0" max="{{ result.samples|length|add:'-1' }}" value="{{ result.samples|length|add:'-1' }}" step="1">
+      <div class="calc-slider-ends"><span>{% trans "vznik minerálu" %}</span><span>{% trans "dnes" %}</span></div>
+
+      <dl class="calc-readout" aria-live="polite">
+        <div><dt>{% trans "Uplynulo od vzniku" %}</dt><dd id="rElapsed"></dd></div>
+        <div><dt>U</dt><dd id="rU"></dd></div>
+        <div><dt>Th</dt><dd id="rTh"></dd></div>
+        <div><dt>{% trans "Pb (radiogenní)" %}</dt><dd id="rPb"></dd></div>
+        <div><dt>{% trans "Alfa dávka" %}</dt><dd id="rDose"></dd></div>
+      </dl>
+
+      <figure class="calc-chart">
+        <figcaption>{% trans "Radiogenní olovo" %} <span id="capPb"></span></figcaption>
+        <div class="calc-plot" id="plotPb"></div>
+      </figure>
+      <figure class="calc-chart">
+        <figcaption>{% trans "Alfa dávka" %} <span id="capDose"></span></figcaption>
+        <div class="calc-plot" id="plotDose"></div>
+      </figure>
+      <figure class="calc-chart">
+        <figcaption>{% trans "Uran a thorium" %} <span id="capParents"></span></figcaption>
+        <div class="calc-plot" id="plotParents"></div>
+        <ul class="calc-legend calc-legend-inline" id="parentsLegend"></ul>
+      </figure>
+
+      <details class="calc-table">
+        <summary>{% trans "Hodnoty v tabulce" %}</summary>
+        <div class="calc-table-scroll">
+          <table>
+            <thead><tr>
+              <th>{% trans "Před (Ma)" %}</th><th>{% trans "Uplynulo (Ma)" %}</th><th>U</th><th>Th</th><th>Pb</th><th>D<sub>α</sub> (α/g)</th>
+            </tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    {% endif %}
+  {% endif %}
+
+  {# ---------- equations and constants: always visible ---------- #}
+  <div class="card calc-method">
+    <p class="calc-label">{% trans "Rovnice" %}</p>
+    <p class="calc-eq">Pb = N<sub>238</sub>(e<sup>λ<sub>238</sub>t</sup> − 1) + N<sub>235</sub>(e<sup>λ<sub>235</sub>t</sup> − 1) + N<sub>232</sub>(e<sup>λ<sub>232</sub>t</sup> − 1)</p>
+    <p class="calc-eq">D<sub>α</sub> = 8 N<sub>238</sub>(e<sup>λ<sub>238</sub>t</sup> − 1) + 7 N<sub>235</sub>(e<sup>λ<sub>235</sub>t</sup> − 1) + 6 N<sub>232</sub>(e<sup>λ<sub>232</sub>t</sup> − 1)</p>
+    <p class="calc-note">{% trans "N je dnešní počet atomů izotopu v gramu minerálu, λ přeměnová konstanta, t stáří. Faktory 8, 7 a 6 jsou počty alfa přeměn v rozpadových řadách ²³⁸U, ²³⁵U a ²³²Th. Stáří se hledá jako t, pro které pravá strana první rovnice dá naměřené Pb; veškeré olovo se bere jako radiogenní." %}</p>
+
+    <p class="calc-label" style="margin-top:18px;">{% trans "Konstanty:" %}</p>
+    <ul class="calc-consts">
+      <li>λ(<sup>238</sup>U) = {{ 1.55125|floatformat:5 }} × 10<sup>−10</sup> / {% trans "rok" %}</li>
+      <li>λ(<sup>235</sup>U) = {{ 9.8485|floatformat:4 }} × 10<sup>−10</sup> / {% trans "rok" %}</li>
+      <li>λ(<sup>232</sup>Th) = {{ 4.9475|floatformat:4 }} × 10<sup>−11</sup> / {% trans "rok" %}</li>
+      <li>{% trans "podíl atomů:" %} <sup>238</sup>U {{ 0.9928|floatformat:4 }}; <sup>235</sup>U {{ 0.0072|floatformat:4 }}</li>
+      <li>{% trans "molární hmotnosti (g/mol):" %} U {{ 238.029|floatformat:3 }}; Th {{ 232.037|floatformat:3 }}; Pb {{ 207.2|floatformat:1 }}</li>
+    </ul>
+    <p class="calc-note">Steiger, R. H. &amp; Jäger, E. (1977): Subcommission on geochronology: Convention on the use of decay constants in geo- and cosmochronology. <em>Earth and Planetary Science Letters</em> 36, 359–362. <a href="https://doi.org/10.1016/0012-821X(77)90060-7" target="_blank" rel="noopener">https://doi.org/10.1016/0012-821X(77)90060-7</a></p>
+  </div>
 </div>
+
+{% if result and result.t_years > 0 %}
+{{ result.samples|json_script:"calc-samples" }}
+{{ result.shares|json_script:"calc-shares" }}
+{% get_current_language as calc_lang %}{% trans 'hm. %' as t_wt %}{% trans 'před {t}' as t_ago %}{% trans 'dnes' as t_today %}{% trans 'vznik minerálu' as t_formed %}{% trans 'let' as t_years %}{% trans 'z ²³⁸U' as t_238 %}{% trans 'z ²³⁵U' as t_235 %}{% trans 'z ²³²Th' as t_232 %}
+<script>
+(function(){
+  const LANG = "{{ calc_lang|escapejs }}";
+  const UNIT = "{% if result.inputs.unit == 'ppm' %}ppm{% else %}{{ t_wt|escapejs }}{% endif %}";
+  const T = {
+    ago: "{{ t_ago|escapejs }}", today: "{{ t_today|escapejs }}", formed: "{{ t_formed|escapejs }}",
+    years: "{{ t_years|escapejs }}", share238: "{{ t_238|escapejs }}", share235: "{{ t_235|escapejs }}", share232: "{{ t_232|escapejs }}"
+  };
+  const AGE_YEARS = {{ result.t_years|unlocalize }};
+  const EARTH_MA = {{ earth_age_ma|unlocalize }};
+  const S = JSON.parse(document.getElementById('calc-samples').textContent);
+  const SHARES = JSON.parse(document.getElementById('calc-shares').textContent);
+  const last = S.length - 1;
+
+  /* ---- number formatting ---- */
+  const nf = (d) => new Intl.NumberFormat(LANG, {minimumFractionDigits: d, maximumFractionDigits: d});
+  function sig(x, n){            // n significant digits, locale decimal mark
+    if (!isFinite(x) || x === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    if (e < -4) return sciText(x, n);
+    return nf(Math.max(0, n - 1 - e)).format(x);
+  }
+  function sciParts(x, n){
+    if (x === 0) return {m: '0', e: null};
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    let m = x / Math.pow(10, e);
+    if (Number(m.toFixed(n - 1)) >= 10) return {m: nf(n - 1).format(1), e: e + 1};
+    return {m: nf(n - 1).format(m), e: e};
+  }
+  const SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  const supText = (e) => String(e).split('').map(c => SUP[c]).join('');
+  function sciText(x, n){ const p = sciParts(x, n); return p.e === null ? '0' : p.m + ' × 10' + supText(p.e); }
+  // time span in the unit the whole result uses
+  const TU = AGE_YEARS >= 1e6 ? {div: 1e6, name: 'Ma'} : AGE_YEARS >= 1e3 ? {div: 1e3, name: 'ka'} : {div: 1, name: T.years};
+  const span = (years) => sig(years / TU.div, 4) + ' ' + TU.name;
+
+  document.querySelectorAll('[data-sci]').forEach(el => {
+    el.textContent = sciText(Number(el.dataset.sci) / Number(el.dataset.div || 1), 3);
+  });
+
+  /* ---- geological time strip ---- */
+  const strip = document.getElementById('stripBar');
+  if (strip) {
+    let prev = 0;
+    strip.querySelectorAll('.calc-strip-seg').forEach(seg => {
+      const base = Number(seg.dataset.base);
+      const share = (base - prev) / EARTH_MA * 100;
+      seg.style.width = share + '%';
+      seg.title = seg.textContent;
+      if (share < 10) seg.firstElementChild.hidden = true;
+      prev = base;
+    });
+    document.getElementById('stripPin').style.right = Math.min(100, AGE_YEARS / 1e6 / EARTH_MA * 100) + '%';
+  }
+
+  /* ---- where the lead came from: thin segmented bar + legend ---- */
+  const segBar = document.getElementById('segBar');
+  const segLegend = document.getElementById('segLegend');
+  [[T.share238, 'var(--viz-1)'], [T.share235, 'var(--viz-2)'], [T.share232, 'var(--viz-3)']].forEach(([name, color], i) => {
+    const pct = SHARES[i];
+    if (pct > 0) {
+      const b = document.createElement('span');
+      b.style.flex = pct + ' 0 0'; b.style.background = color;
+      segBar.appendChild(b);
+    }
+    const li = document.createElement('li');
+    const key = document.createElement('i'); key.style.background = color;
+    const val = document.createElement('strong'); val.textContent = sig(pct, pct >= 10 ? 3 : 2) + ' %';
+    li.append(key, val, document.createTextNode(' ' + name));
+    segLegend.appendChild(li);
+  });
+
+  /* ---- charts ---- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  function niceTicks(max, count){
+    if (max <= 0) return [0];
+    const raw = max / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+    const n = Math.ceil(max / step - 1e-9), out = []; for (let k = 0; k <= n; k++) out.push(k * step);
+    return out;
+  }
+  const charts = [];
+  function makeChart(hostId, series, fmtTick){
+    const host = document.getElementById(hostId);
+    const chart = {host, series, fmtTick, dots: [], hair: null, x: null};
+    charts.push(chart);
+    return chart;
+  }
+  function draw(chart){
+    const host = chart.host; host.textContent = '';
+    const W = Math.max(280, host.clientWidth), H = 170, m = {l: 46, r: 12, t: 10, b: 26};
+    const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img'}, host);
+    const max = Math.max(...chart.series.map(s => Math.max(...s.values)));
+    const ticks = niceTicks(max, 3), top = ticks[ticks.length - 1] || 1;
+    const x = (i) => m.l + (W - m.l - m.r) * i / last;
+    const y = (v) => H - m.b - (H - m.t - m.b) * v / top;
+    ticks.forEach(v => {
+      el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'viz-grid'}, svg);
+      const t = el('text', {x: m.l - 7, y: y(v) + 4, 'text-anchor': 'end', class: 'viz-tick'}, svg); t.textContent = chart.fmtTick(v);
+    });
+    // x axis: time before present, formation on the left, today on the right
+    const agoMax = AGE_YEARS / TU.div;
+    niceTicks(agoMax, W < 420 ? 3 : 5).filter(a => a <= agoMax).forEach(a => {
+      const px = m.l + (W - m.l - m.r) * (1 - a / agoMax);
+      if (a > 0 && px < m.l + 22) return;
+      el('line', {x1: px, x2: px, y1: H - m.b, y2: H - m.b + 4, class: 'viz-grid'}, svg);
+      const t = el('text', {x: px, y: H - 7, 'text-anchor': a === 0 ? 'end' : 'middle', class: 'viz-tick'}, svg);
+      t.textContent = a === 0 ? T.today : nf(Number.isInteger(a) ? 0 : Number.isInteger(a * 10) ? 1 : 2).format(a) + ' ' + TU.name;
+    });
+    chart.hair = el('line', {y1: m.t, y2: H - m.b, class: 'viz-hair'}, svg);
+    chart.dots = chart.series.map(s => {
+      let d = ''; s.values.forEach((v, i) => { d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+      el('path', {d, class: 'viz-line', stroke: s.color, 'stroke-dasharray': s.dash || 'none'}, svg);
+      return el('circle', {r: 4.5, class: 'viz-dot', fill: s.color}, svg);
+    });
+    chart.x = x; chart.y = y; chart.m = m; chart.W = W;
+    const hit = el('rect', {x: m.l - 10, y: 0, width: W - m.l - m.r + 20, height: H, fill: 'transparent', class: 'viz-hit'}, svg);
+    const seek = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const f = ((ev.clientX - r.left) * (W / r.width) - m.l) / (W - m.l - m.r);
+      setIndex(Math.round(Math.min(1, Math.max(0, f)) * last));
+    };
+    hit.addEventListener('pointerdown', (ev) => { hit.setPointerCapture(ev.pointerId); seek(ev); });
+    hit.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' || ev.buttons) seek(ev); });
+  }
+
+  const pbMax = S[last].Pb, doseMax = S[last].dose;
+  const doseExp = Math.floor(Math.log10(doseMax));
+  document.getElementById('capPb').textContent = '(' + UNIT + ')';
+  document.getElementById('capDose').textContent = '(× 10' + supText(doseExp) + ' α/g)';
+  document.getElementById('capParents').textContent = '(' + UNIT + ')';
+  makeChart('plotPb', [{values: S.map(s => s.Pb), color: 'var(--accent)'}], v => sig(v, 2));
+  makeChart('plotDose', [{values: S.map(s => s.dose), color: 'var(--accent)'}], v => sig(v / Math.pow(10, doseExp), 2));
+  const parents = [];
+  if (S[0].U > 0) parents.push({name: 'U', values: S.map(s => s.U), color: 'var(--viz-1)'});
+  if (S[0].Th > 0) parents.push({name: 'Th', values: S.map(s => s.Th), color: 'var(--viz-2)', dash: '6 4'});
+  makeChart('plotParents', parents, v => sig(v, 2));
+  const pl = document.getElementById('parentsLegend');
+  if (parents.length > 1) parents.forEach(p => {
+    const li = document.createElement('li'); const key = document.createElement('i');
+    key.className = 'line' + (p.dash ? ' dashed' : ''); key.style.color = p.color;
+    li.append(key, document.createTextNode(p.name)); pl.appendChild(li);
+  });
+
+  /* ---- slider + readout ---- */
+  const slider = document.getElementById('tSlider');
+  const $ = (id) => document.getElementById(id);
+  function setIndex(i){
+    slider.value = i;
+    const s = S[i];
+    $('tLabel').textContent = i === last ? T.today : (i === 0 ? T.formed + ' · ' : '') + T.ago.replace('{t}', span(s.ago));
+    $('rElapsed').textContent = span(s.elapsed);
+    $('rU').textContent = sig(s.U, 4) + ' ' + UNIT;
+    $('rTh').textContent = sig(s.Th, 4) + ' ' + UNIT;
+    $('rPb').textContent = sig(s.Pb, 4) + ' ' + UNIT;
+    $('rDose').textContent = sciText(s.dose, 3) + ' α/g';
+    charts.forEach(c => {
+      if (!c.hair) return;
+      c.hair.setAttribute('x1', c.x(i)); c.hair.setAttribute('x2', c.x(i));
+      c.dots.forEach((d, k) => { d.setAttribute('cx', c.x(i)); d.setAttribute('cy', c.y(c.series[k].values[i])); });
+    });
+  }
+  slider.addEventListener('input', () => setIndex(Number(slider.value)));
+
+  /* ---- table view ---- */
+  const tb = document.getElementById('tableBody');
+  for (let k = 0; k <= 12; k++) {
+    const s = S[Math.round(last * k / 12)], tr = document.createElement('tr');
+    [sig(s.ago / 1e6, 4), sig(s.elapsed / 1e6, 4), sig(s.U, 4), sig(s.Th, 4), sig(s.Pb, 4), sciText(s.dose, 3)].forEach(v => {
+      const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  }
+
+  function redraw(){ charts.forEach(draw); setIndex(Number(slider.value)); }
+  redraw();
+  let raf = null;
+  window.addEventListener('resize', () => { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(redraw); });
+})();
+</script>
+{% endif %}
 {% endblock %}

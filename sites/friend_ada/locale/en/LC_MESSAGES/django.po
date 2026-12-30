@@ -394,6 +394,202 @@ msgstr "Microscopic detail of a round fluid inclusion in quartz"
 msgid "Fluidní inkluze v hydrotermálním křemeni prorůstajícím zuhelnatělou fosilní organickou hmotu. Střední Slovensko, terciér, 100× zvětšeno."
 msgstr "Fluid inclusion in hydrothermal quartz growing through carbonized fossil organic matter. Central Slovakia, Tertiary, 100× magnification."
 
+msgid "Ze dnešních obsahů uranu, thoria a olova spočítá, jak dlouho se olovo v minerálu hromadí, a jakou alfa dávku minerál za tu dobu obdržel."
+msgstr "From today's uranium, thorium and lead contents it calculates how long lead has been accumulating in the mineral, and the alpha dose the mineral has received over that time."
+
+msgid "Zadávají se obsahy prvků (ne oxidů), všechny tři ve stejné jednotce. Na stáří nemá volba jednotky vliv, na alfa dávku ano."
+msgstr "Enter element contents (not oxides), all three in the same unit. The choice of unit does not affect the age, but it does affect the alpha dose."
+
+msgid "Stáří"
+msgstr "Age"
+
+msgid "období:"
+msgstr "period:"
+
+msgid "Vychází víc, než je stáří Země (4 567 Ma). Zkontrolujte vstupní hodnoty — nejspíš je v minerálu i neradiogenní olovo, nebo nesedí jednotky."
+msgstr "The result is older than the Earth (4,567 Ma). Check the input values — the mineral probably also contains non-radiogenic lead, or the units do not match."
+
+msgid "Bez olova vychází nulové stáří — hodiny se ještě nerozběhly."
+msgstr "With no lead the age is zero — the clock has not started yet."
+
+msgid "vznik Země · 4 567 Ma"
+msgstr "formation of the Earth · 4,567 Ma"
+
+msgid "dnes"
+msgstr "today"
+
+msgid "Pruh je celá historie Země v lineárním měřítku; značka ukazuje, kam vypočtené stáří spadá."
+msgstr "The bar is the whole history of the Earth on a linear scale; the marker shows where the calculated age falls."
+
+msgid "Alfa dávka za tu dobu"
+msgstr "Alpha dose over that time"
+
+msgid "počet alfa přeměn v gramu (miligramu) minerálu od jeho vzniku."
+msgstr "the number of alpha decays per gram (milligram) of the mineral since it formed."
+
+msgid "Z čeho olovo vzniklo"
+msgstr "Where the lead came from"
+
+msgid "Podíl olova vzniklého z jednotlivých mateřských izotopů"
+msgstr "Share of lead produced by each parent isotope"
+
+msgid "Vývoj v čase"
+msgstr "Evolution over time"
+
+msgid "Posuňte jezdcem (nebo táhněte po grafu) od vzniku minerálu po dnešek a sledujte, jak ubývá uran a thorium a přibývá olovo a dávka."
+msgstr "Move the slider (or drag across a chart) from the formation of the mineral to today and watch uranium and thorium decrease while lead and the dose build up."
+
+msgid "vznik minerálu"
+msgstr "mineral formed"
+
+msgid "Uplynulo od vzniku"
+msgstr "Time since formation"
+
+msgid "Pb (radiogenní)"
+msgstr "Pb (radiogenic)"
+
+msgid "Alfa dávka"
+msgstr "Alpha dose"
+
+msgid "Radiogenní olovo"
+msgstr "Radiogenic lead"
+
+msgid "Uran a thorium"
+msgstr "Uranium and thorium"
+
+msgid "Hodnoty v tabulce"
+msgstr "Values as a table"
+
+msgid "Před (Ma)"
+msgstr "Ago (Ma)"
+
+msgid "Uplynulo (Ma)"
+msgstr "Elapsed (Ma)"
+
+msgid "Rovnice"
+msgstr "Equations"
+
+msgid "N je dnešní počet atomů izotopu v gramu minerálu, λ přeměnová konstanta, t stáří. Faktory 8, 7 a 6 jsou počty alfa přeměn v rozpadových řadách ²³⁸U, ²³⁵U a ²³²Th. Stáří se hledá jako t, pro které pravá strana první rovnice dá naměřené Pb; veškeré olovo se bere jako radiogenní."
+msgstr "N is the present-day number of atoms of the isotope per gram of mineral, λ the decay constant, t the age. The factors 8, 7 and 6 are the numbers of alpha decays in the ²³⁸U, ²³⁵U and ²³²Th decay series. The age is the t for which the right-hand side of the first equation gives the measured Pb; all lead is treated as radiogenic."
+
+msgid "Konstanty:"
+msgstr "Constants:"
+
+msgid "rok"
+msgstr "yr"
+
+msgid "podíl atomů:"
+msgstr "atomic fractions:"
+
+msgid "molární hmotnosti (g/mol):"
+msgstr "molar masses (g/mol):"
+
+msgid "hm. %"
+msgstr "wt.%"
+
+msgid "před {t}"
+msgstr "{t} ago"
+
+msgid "z ²³⁸U"
+msgstr "from ²³⁸U"
+
+msgid "z ²³⁵U"
+msgstr "from ²³⁵U"
+
+msgid "z ²³²Th"
+msgstr "from ²³²Th"
+
+#, python-format
+msgid "tedy asi %(n)s %(unit)s"
+msgstr "that is about %(n)s %(unit)s"
+
+msgid "kvartér"
+msgstr "Quaternary"
+
+msgid "neogén"
+msgstr "Neogene"
+
+msgid "paleogén"
+msgstr "Paleogene"
+
+msgid "křída"
+msgstr "Cretaceous"
+
+msgid "jura"
+msgstr "Jurassic"
+
+msgid "trias"
+msgstr "Triassic"
+
+msgid "perm"
+msgstr "Permian"
+
+msgid "karbon"
+msgstr "Carboniferous"
+
+msgid "devon"
+msgstr "Devonian"
+
+msgid "silur"
+msgstr "Silurian"
+
+msgid "ordovik"
+msgstr "Ordovician"
+
+msgid "kambrium"
+msgstr "Cambrian"
+
+msgid "neoproterozoikum"
+msgstr "Neoproterozoic"
+
+msgid "mezoproterozoikum"
+msgstr "Mesoproterozoic"
+
+msgid "paleoproterozoikum"
+msgstr "Paleoproterozoic"
+
+msgid "archaikum"
+msgstr "Archean"
+
+msgid "hadaikum"
+msgstr "Hadean"
+
+msgid "kenozoikum"
+msgstr "Cenozoic"
+
+msgid "mezozoikum"
+msgstr "Mesozoic"
+
+msgid "paleozoikum"
+msgstr "Paleozoic"
+
+msgid "proterozoikum"
+msgstr "Proterozoic"
+
+msgid "Koncentrace nemohou být záporné."
+msgstr "Concentrations cannot be negative."
+
+msgid "Zadejte nenulový obsah U nebo Th — bez mateřských prvků nelze stáří určit."
+msgstr "Enter a non-zero U or Th content — without parent elements the age cannot be determined."
+
+msgid "Obsah Pb je vůči U a Th příliš vysoký — vyšlo by stáří přes 100 miliard let. Zkontrolujte vstupy a jednotky."
+msgstr "The Pb content is too high relative to U and Th — the age would exceed 100 billion years. Check the inputs and units."
+
+msgid "mld. let"
+msgstr "billion years"
+
+msgid "mil. let"
+msgstr "million years"
+
+msgid "tis. let"
+msgstr "thousand years"
+
+msgid "Jednotka"
+msgstr "Unit"
+
+msgid "hm. %%"
+msgstr "wt.%%"
+
 #~ msgid "Odborné zaměření"
 #~ msgstr "Areas of expertise"
 
