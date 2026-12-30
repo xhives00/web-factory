@@ -394,6 +394,202 @@ msgstr "Détail microscopique d'une inclusion fluide circulaire dans le quartz"
 msgid "Fluidní inkluze v hydrotermálním křemeni prorůstajícím zuhelnatělou fosilní organickou hmotu. Střední Slovensko, terciér, 100× zvětšeno."
 msgstr "Inclusion fluide dans du quartz hydrothermal traversant de la matière organique fossile carbonisée. Slovaquie centrale, Tertiaire, grossissement 100×."
 
+msgid "Ze dnešních obsahů uranu, thoria a olova spočítá, jak dlouho se olovo v minerálu hromadí, a jakou alfa dávku minerál za tu dobu obdržel."
+msgstr "À partir des teneurs actuelles en uranium, thorium et plomb, l'outil calcule depuis combien de temps le plomb s'accumule dans le minéral, ainsi que la dose alpha reçue par le minéral pendant cette durée."
+
+msgid "Zadávají se obsahy prvků (ne oxidů), všechny tři ve stejné jednotce. Na stáří nemá volba jednotky vliv, na alfa dávku ano."
+msgstr "Saisissez les teneurs en éléments (et non en oxydes), toutes trois dans la même unité. Le choix de l'unité n'influence pas l'âge, mais il influence la dose alpha."
+
+msgid "Stáří"
+msgstr "Âge"
+
+msgid "období:"
+msgstr "période :"
+
+msgid "Vychází víc, než je stáří Země (4 567 Ma). Zkontrolujte vstupní hodnoty — nejspíš je v minerálu i neradiogenní olovo, nebo nesedí jednotky."
+msgstr "Le résultat dépasse l'âge de la Terre (4 567 Ma). Vérifiez les valeurs saisies — le minéral contient probablement aussi du plomb non radiogénique, ou les unités ne correspondent pas."
+
+msgid "Bez olova vychází nulové stáří — hodiny se ještě nerozběhly."
+msgstr "Sans plomb, l'âge est nul — l'horloge n'a pas encore démarré."
+
+msgid "vznik Země · 4 567 Ma"
+msgstr "formation de la Terre · 4 567 Ma"
+
+msgid "dnes"
+msgstr "aujourd'hui"
+
+msgid "Pruh je celá historie Země v lineárním měřítku; značka ukazuje, kam vypočtené stáří spadá."
+msgstr "La barre représente toute l'histoire de la Terre à l'échelle linéaire ; le repère indique où se situe l'âge calculé."
+
+msgid "Alfa dávka za tu dobu"
+msgstr "Dose alpha sur cette durée"
+
+msgid "počet alfa přeměn v gramu (miligramu) minerálu od jeho vzniku."
+msgstr "nombre de désintégrations alpha par gramme (milligramme) de minéral depuis sa formation."
+
+msgid "Z čeho olovo vzniklo"
+msgstr "Origine du plomb"
+
+msgid "Podíl olova vzniklého z jednotlivých mateřských izotopů"
+msgstr "Part du plomb produite par chaque isotope père"
+
+msgid "Vývoj v čase"
+msgstr "Évolution dans le temps"
+
+msgid "Posuňte jezdcem (nebo táhněte po grafu) od vzniku minerálu po dnešek a sledujte, jak ubývá uran a thorium a přibývá olovo a dávka."
+msgstr "Déplacez le curseur (ou faites glisser sur un graphique) de la formation du minéral à aujourd'hui et observez l'uranium et le thorium diminuer tandis que le plomb et la dose augmentent."
+
+msgid "vznik minerálu"
+msgstr "formation du minéral"
+
+msgid "Uplynulo od vzniku"
+msgstr "Temps écoulé depuis la formation"
+
+msgid "Pb (radiogenní)"
+msgstr "Pb (radiogénique)"
+
+msgid "Alfa dávka"
+msgstr "Dose alpha"
+
+msgid "Radiogenní olovo"
+msgstr "Plomb radiogénique"
+
+msgid "Uran a thorium"
+msgstr "Uranium et thorium"
+
+msgid "Hodnoty v tabulce"
+msgstr "Valeurs en tableau"
+
+msgid "Před (Ma)"
+msgstr "Il y a (Ma)"
+
+msgid "Uplynulo (Ma)"
+msgstr "Écoulé (Ma)"
+
+msgid "Rovnice"
+msgstr "Équations"
+
+msgid "N je dnešní počet atomů izotopu v gramu minerálu, λ přeměnová konstanta, t stáří. Faktory 8, 7 a 6 jsou počty alfa přeměn v rozpadových řadách ²³⁸U, ²³⁵U a ²³²Th. Stáří se hledá jako t, pro které pravá strana první rovnice dá naměřené Pb; veškeré olovo se bere jako radiogenní."
+msgstr "N est le nombre actuel d'atomes de l'isotope par gramme de minéral, λ la constante de désintégration, t l'âge. Les facteurs 8, 7 et 6 sont les nombres de désintégrations alpha dans les chaînes de ²³⁸U, ²³⁵U et ²³²Th. L'âge est la valeur de t pour laquelle le membre de droite de la première équation donne le Pb mesuré ; tout le plomb est considéré comme radiogénique."
+
+msgid "Konstanty:"
+msgstr "Constantes :"
+
+msgid "rok"
+msgstr "an"
+
+msgid "podíl atomů:"
+msgstr "fractions atomiques :"
+
+msgid "molární hmotnosti (g/mol):"
+msgstr "masses molaires (g/mol) :"
+
+msgid "hm. %"
+msgstr "% mass."
+
+msgid "před {t}"
+msgstr "il y a {t}"
+
+msgid "z ²³⁸U"
+msgstr "issu de ²³⁸U"
+
+msgid "z ²³⁵U"
+msgstr "issu de ²³⁵U"
+
+msgid "z ²³²Th"
+msgstr "issu de ²³²Th"
+
+#, python-format
+msgid "tedy asi %(n)s %(unit)s"
+msgstr "soit environ %(n)s %(unit)s"
+
+msgid "kvartér"
+msgstr "Quaternaire"
+
+msgid "neogén"
+msgstr "Néogène"
+
+msgid "paleogén"
+msgstr "Paléogène"
+
+msgid "křída"
+msgstr "Crétacé"
+
+msgid "jura"
+msgstr "Jurassique"
+
+msgid "trias"
+msgstr "Trias"
+
+msgid "perm"
+msgstr "Permien"
+
+msgid "karbon"
+msgstr "Carbonifère"
+
+msgid "devon"
+msgstr "Dévonien"
+
+msgid "silur"
+msgstr "Silurien"
+
+msgid "ordovik"
+msgstr "Ordovicien"
+
+msgid "kambrium"
+msgstr "Cambrien"
+
+msgid "neoproterozoikum"
+msgstr "Néoprotérozoïque"
+
+msgid "mezoproterozoikum"
+msgstr "Mésoprotérozoïque"
+
+msgid "paleoproterozoikum"
+msgstr "Paléoprotérozoïque"
+
+msgid "archaikum"
+msgstr "Archéen"
+
+msgid "hadaikum"
+msgstr "Hadéen"
+
+msgid "kenozoikum"
+msgstr "Cénozoïque"
+
+msgid "mezozoikum"
+msgstr "Mésozoïque"
+
+msgid "paleozoikum"
+msgstr "Paléozoïque"
+
+msgid "proterozoikum"
+msgstr "Protérozoïque"
+
+msgid "Koncentrace nemohou být záporné."
+msgstr "Les teneurs ne peuvent pas être négatives."
+
+msgid "Zadejte nenulový obsah U nebo Th — bez mateřských prvků nelze stáří určit."
+msgstr "Saisissez une teneur non nulle en U ou en Th — sans éléments pères, l'âge ne peut pas être déterminé."
+
+msgid "Obsah Pb je vůči U a Th příliš vysoký — vyšlo by stáří přes 100 miliard let. Zkontrolujte vstupy a jednotky."
+msgstr "La teneur en Pb est trop élevée par rapport à U et Th — l'âge dépasserait 100 milliards d'années. Vérifiez les valeurs et les unités."
+
+msgid "mld. let"
+msgstr "Md d'années"
+
+msgid "mil. let"
+msgstr "M d'années"
+
+msgid "tis. let"
+msgstr "milliers d'années"
+
+msgid "Jednotka"
+msgstr "Unité"
+
+msgid "hm. %%"
+msgstr "%% mass."
+
 #~ msgid "Odborné zaměření"
 #~ msgstr "Domaines d'expertise"
 
