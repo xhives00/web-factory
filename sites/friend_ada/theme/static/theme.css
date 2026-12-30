@@ -256,6 +256,9 @@ section:last-of-type{ border-bottom: none; }
   position:absolute; left:0; right:0; bottom:0; padding: 10px 12px 8px;
   font-size:.76rem; color:#f4f0e6; background: linear-gradient(0deg, rgba(10,9,12,.82), rgba(10,9,12,0));
   font-family:'IBM Plex Mono',monospace; letter-spacing:.01em;
+  /* long captions: two lines on the tile, full text in the lightbox */
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  padding-bottom:0; border-bottom:8px solid transparent;
 }
 
 /* ---- gallery lightbox ---- */
