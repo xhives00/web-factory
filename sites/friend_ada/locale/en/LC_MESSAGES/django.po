@@ -22,8 +22,7 @@ msgstr ""
 msgid "Výpočet času (U, Th, Pb)"
 msgstr "U, Th, Pb age calculation"
 
-#: sites/friend_ada/theme/templates/about.html:3
-#: sites/friend_ada/theme/templates/about.html:5
+#: sites/friend_ada/theme/templates/about.html:3 sites/friend_ada/theme/templates/about.html:5
 msgid "O mně"
 msgstr "About me"
 
@@ -53,47 +52,31 @@ msgstr "Lectures and workshops on offer"
 
 #: sites/friend_ada/theme/templates/home.html:31
 msgid "Audiovizuální přednášky a terénní workshopy pro školy, spolky i firmy."
-msgstr ""
-"Audiovisual lectures and field workshops for schools, associations and "
-"companies."
+msgstr "Audiovisual lectures and field workshops for schools, associations and companies."
 
 #: sites/friend_ada/theme/templates/home.html:36
 msgid "Hledání a poznávání minerálů pro radost a poučení"
 msgstr "Finding and identifying minerals, for fun and learning"
 
 #: sites/friend_ada/theme/templates/home.html:37
-msgid ""
-"Praktické seznámení s určováním minerálů — od rýžování po fluorescenci pod "
-"UV lampou."
-msgstr ""
-"A hands-on introduction to identifying minerals — from panning to "
-"fluorescence under a UV lamp."
+msgid "Praktické seznámení s určováním minerálů — od rýžování po fluorescenci pod UV lampou."
+msgstr "A hands-on introduction to identifying minerals — from panning to fluorescence under a UV lamp."
 
 #: sites/friend_ada/theme/templates/home.html:43
 msgid "Geologická historie a mineralogické zajímavosti Čech a Moravy"
-msgstr ""
-"Geological history and mineralogical highlights of Bohemia and Moravia"
+msgstr "Geological history and mineralogical highlights of Bohemia and Moravia"
 
 #: sites/friend_ada/theme/templates/home.html:44
-msgid ""
-"Přehled geologického vývoje regionu na příkladech konkrétních lokalit a "
-"nálezů."
-msgstr ""
-"An overview of the region's geological development illustrated with specific"
-" localities and finds."
+msgid "Přehled geologického vývoje regionu na příkladech konkrétních lokalit a nálezů."
+msgstr "An overview of the region's geological development illustrated with specific localities and finds."
 
 #: sites/friend_ada/theme/templates/home.html:50
 msgid "Praktická ekologie a budování mokřadních biotopů z pohledu geologa"
-msgstr ""
-"Applied ecology and building wetland biotopes, a geologist's perspective"
+msgstr "Applied ecology and building wetland biotopes, a geologist's perspective"
 
 #: sites/friend_ada/theme/templates/home.html:51
-msgid ""
-"Proč a jak budovat vodní biotopy v krajině — pohled geologa na ekologickou "
-"obnovu."
-msgstr ""
-"Why and how to build wetland biotopes in the landscape — a geologist's view "
-"of ecological restoration."
+msgid "Proč a jak budovat vodní biotopy v krajině — pohled geologa na ekologickou obnovu."
+msgstr "Why and how to build wetland biotopes in the landscape — a geologist's view of ecological restoration."
 
 #: sites/friend_ada/theme/templates/home.html:58
 msgid "Vybrané publikace"
@@ -101,9 +84,7 @@ msgstr "Selected publications"
 
 #: sites/friend_ada/theme/templates/home.html:96
 msgid "A více než 15 dalších publikací ve vědeckých časopisech a sbornících —"
-msgstr ""
-"And more than 15 further publications in scientific journals and proceedings"
-" —"
+msgstr "And more than 15 further publications in scientific journals and proceedings —"
 
 #: sites/friend_ada/theme/templates/home.html:96
 msgid "celý seznam na vyžádání"
@@ -205,21 +186,15 @@ msgstr "Previous"
 msgid "Další"
 msgstr "Next"
 
-#: sites/friend_ada/theme/templates/home.html:141
-#: sites/friend_ada/theme/templates/partials/nav.html:10
-#: sites/friend_ada/theme/templates/programy/index.html:3
-#: sites/friend_ada/theme/templates/programy/index.html:14
-#: sites/friend_ada/theme/templates/programy/pb_time.html:14
+#: sites/friend_ada/theme/templates/home.html:141 sites/friend_ada/theme/templates/partials/nav.html:10 sites/friend_ada/theme/templates/programy/index.html:3 sites/friend_ada/theme/templates/programy/index.html:14 sites/friend_ada/theme/templates/programy/pb_time.html:14
 msgid "Programy"
 msgstr "Tools"
 
-#: sites/friend_ada/theme/templates/home.html:144
-#: sites/friend_ada/theme/templates/programy/pb_time.html:15
+#: sites/friend_ada/theme/templates/home.html:144 sites/friend_ada/theme/templates/programy/pb_time.html:15
 msgid "VÝPOČETNÍ NÁSTROJ"
 msgstr "COMPUTATIONAL TOOL"
 
-#: sites/friend_ada/theme/templates/home.html:145
-#: sites/friend_ada/theme/templates/programy/pb_time.html:3
+#: sites/friend_ada/theme/templates/home.html:145 sites/friend_ada/theme/templates/programy/pb_time.html:3
 msgid "Výpočet stáří U–Th–Pb systému"
 msgstr "U–Th–Pb system age calculation"
 
@@ -228,42 +203,25 @@ msgid ""
 "Radiometrické datování ze vstupních koncentrací uranu, thoria a olova — stejný nástroj,\n"
 "          na který se odkazuje v publikacích. Aktuálně probíhá kontrola přesnosti výpočtu pro okrajové\n"
 "          vstupní hodnoty."
-msgstr ""
-"Radiometric dating from input concentrations of uranium, thorium and lead — "
-"the same tool cited in publications. Its accuracy for edge-case input values"
-" is currently being reviewed."
+msgstr "Radiometric dating from input concentrations of uranium, thorium and lead — the same tool cited in publications. Its accuracy for edge-case input values is currently being reviewed."
 
 #: sites/friend_ada/theme/templates/home.html:151
 msgid "Otevřít kalkulačku →"
 msgstr "Open the calculator →"
 
-#: sites/friend_ada/theme/templates/home.html:156
-#: sites/friend_ada/theme/templates/partials/nav.html:11
+#: sites/friend_ada/theme/templates/home.html:156 sites/friend_ada/theme/templates/partials/nav.html:11
 msgid "Kontakt"
 msgstr "Contact"
 
 #: sites/friend_ada/theme/templates/home.html:160
-#| msgid ""
-#| "Vystudoval obor geologie, mineralogie a geochemie na Ústavu geologických věd Přírodovědecké\n"
-#| "      fakulty Masarykovy univerzity v&nbsp;Brně a na Ústavu geochemie, mineralogie a nerostných zdrojů\n"
-#| "      Přírodovědecké fakulty Univerzity Karlovy v&nbsp;Praze. Jedenáct let působil ve skupině neutronové\n"
-#| "      aktivační analýzy Ústavu jaderné fyziky AV&nbsp;ČR v&nbsp;Řeži, kde se věnoval ozářením indukované\n"
-#| "      analýze štěpných stop uranu a plutonia v&nbsp;mikročásticích a gama spektrometrii."
 msgid ""
 "Vystudoval obor geologie, mineralogie a geochemie na Ústavu geologických věd Přírodovědecké\n"
 "          fakulty Masarykovy univerzity v&nbsp;Brně a na Ústavu geochemie, mineralogie a nerostných zdrojů\n"
-"          Přírodovědecké fakulty Univerzity Karlovy v&nbsp;Praze. Jedenáct let působil ve skupině neutronové\n"
-"          aktivační analýzy Ústavu jaderné fyziky AV&nbsp;ČR v&nbsp;Řeži, kde se věnoval ozářením indukované\n"
-"          analýze štěpných stop uranu a plutonia v&nbsp;mikročásticích a gama spektrometrii."
-msgstr ""
-"He studied geology, mineralogy and geochemistry at the Institute of "
-"Geological Sciences, Faculty of Science, Masaryk University in Brno, and at "
-"the Institute of Geochemistry, Mineralogy and Mineral Resources, Faculty of "
-"Science, Charles University in Prague. For eleven years he worked in the "
-"neutron activation analysis group at the Nuclear Physics Institute of the "
-"Czech Academy of Sciences in Řež, focusing on radiation-induced fission-"
-"track analysis of uranium and plutonium in microparticles and on gamma "
-"spectrometry."
+"          Přírodovědecké fakulty Univerzity Karlovy v&nbsp;Praze. Jedenáct let pracoval ve skupině neutronové\n"
+"          aktivační analýzy Ústavu jaderné fyziky AV&nbsp;ČR v&nbsp;Řeži, kde se věnoval ozařování látek a\n"
+"          gamaspektrometrii indukovaných radionuklidů. Specializoval se na radiační poškození v&nbsp;minerálech\n"
+"          a účinky radioaktivity v&nbsp;uranonosných bitumenech."
+msgstr "He studied geology, mineralogy and geochemistry at the Institute of Geological Sciences, Faculty of Science, Masaryk University in Brno, and at the Institute of Geochemistry, Mineralogy and Mineral Resources, Faculty of Science, Charles University in Prague. For eleven years he worked in the neutron activation analysis group at the Nuclear Physics Institute of the Czech Academy of Sciences in Řež, where he focused on the irradiation of materials and gamma spectrometry of the induced radionuclides. He specialized in radiation damage in minerals and the effects of radioactivity in uranium-bearing bitumens."
 
 #: sites/friend_ada/theme/templates/home.html:167
 #| msgid ""
@@ -274,11 +232,7 @@ msgid ""
 "Zabývá se geologií, mineralogií, geochemií a vědami o Zemi obecně, se zaměřením na environmentální\n"
 "          otázky spojené s&nbsp;klimatickou změnou a širším vlivem člověka na krajinu — především budováním\n"
 "          vodních biotopů, ekologickým lesnictvím a zemědělstvím."
-msgstr ""
-"He is interested in geology, mineralogy, geochemistry and Earth sciences in "
-"general, with a focus on environmental issues linked to climate change and "
-"humanity's broader impact on the landscape — above all through building "
-"wetland biotopes, ecological forestry and agriculture."
+msgstr "He is interested in geology, mineralogy, geochemistry and Earth sciences in general, with a focus on environmental issues linked to climate change and humanity's broader impact on the landscape — above all through building wetland biotopes, ecological forestry and agriculture."
 
 #: sites/friend_ada/theme/templates/home.html:171
 msgid "Pro přednášky, workshopy, spolupráci nebo dotazy k výzkumu."
@@ -292,8 +246,7 @@ msgstr "Send an email →"
 msgid "GEOLOGIE / MINERALOGIE / GEOCHEMIE"
 msgstr "GEOLOGY / MINERALOGY / GEOCHEMISTRY"
 
-#: sites/friend_ada/theme/templates/partials/footer.html:11
-#: sites/friend_ada/theme/templates/partials/nav.html:48
+#: sites/friend_ada/theme/templates/partials/footer.html:11 sites/friend_ada/theme/templates/partials/nav.html:48
 msgid "SVĚTLÝ REŽIM"
 msgstr "LIGHT MODE"
 
@@ -301,8 +254,7 @@ msgstr "LIGHT MODE"
 msgid "TMAVÝ REŽIM"
 msgstr "DARK MODE"
 
-#: sites/friend_ada/theme/templates/partials/footer.html:32
-#: sites/friend_ada/theme/templates/partials/nav.html:46
+#: sites/friend_ada/theme/templates/partials/footer.html:32 sites/friend_ada/theme/templates/partials/nav.html:46
 msgid "MENU"
 msgstr "MENU"
 
@@ -338,9 +290,8 @@ msgstr "Calculate"
 msgid "Výsledek:"
 msgstr "Result:"
 
-#: sites/friend_ada/theme/templates/programy/pb_time.html:27
-#: sites/friend_ada/theme/templates/programy/pb_time.html:61
-msgid "rokov"
+#: sites/friend_ada/theme/templates/programy/pb_time.html:27 sites/friend_ada/theme/templates/programy/pb_time.html:61
+msgid "let"
 msgstr "years"
 
 #: sites/friend_ada/theme/templates/programy/pb_time.html:34
@@ -367,6 +318,82 @@ msgstr "source:"
 msgid "Chyba:"
 msgstr "Error:"
 
+#: sites/friend_ada/theme/templates/home.html
+msgid "Geolog s kladívkem prohlíží kus křemene u lesního potoka"
+msgstr "Geologist with a hammer examining a piece of quartz by a forest stream"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Dva lidé kopou a prosévají štěrk v korytě lesního potoka"
+msgstr "Two people digging and sieving gravel in a forest stream bed"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Kopání štěrku z břehu potoka, v popředí síto se štěrkem"
+msgstr "Digging gravel from a stream bank, a sieve of gravel in the foreground"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Vybírání štěrku z břehu potoka rukama, v popředí síto"
+msgstr "Picking gravel out of a stream bank by hand, a sieve in the foreground"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Nabírání sedimentu lopatkou v potůčku, vedle síto"
+msgstr "Scooping sediment with a trowel in a small stream, a sieve alongside"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Kopání v kamenitém korytě potoka v letním lese"
+msgstr "Digging in a stony stream bed in a summer forest"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Obnažené břehy údolní nádrže při nízkém stavu vody na podzim"
+msgstr "Exposed shores of a reservoir at low water in autumn"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Magnet s nachytaným černým magnetickým pískem"
+msgstr "A magnet covered with black magnetic sand"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Drobný plíšek zlata na dlani"
+msgstr "A small flake of gold in the palm of a hand"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Zlatinky vedle milimetrového měřítka"
+msgstr "Gold flakes beside a millimetre scale"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Zlatinky seřazené podél měřítka České geologické společnosti"
+msgstr "Gold flakes lined up along a Czech Geological Society ruler"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Minerál růžově zářící pod UV lampou"
+msgstr "A mineral glowing pink under a UV lamp"
+
+#: sites/friend_ada/theme/templates/home.html
+msgid "Minerál pod UV lampou z jiné strany"
+msgstr "The mineral under a UV lamp, seen from another side"
+
+msgid "Mikroskopický snímek zuhelnatělé rostlinné hmoty s pyritem"
+msgstr "Micrograph of carbonized plant matter with pyrite"
+
+msgid "Zuhelnatělá třetihorní fosilní rostlinná hmota s pyritem. Vrstva nalezena na rozhraní kamenného podloží a sopečného popela (střední Slovensko); 10× zvětšeno."
+msgstr "Carbonized Tertiary fossil plant matter with pyrite. The layer was found at the boundary between the bedrock and volcanic ash (central Slovakia); 10× magnification."
+
+msgid "Mikroskopický snímek krystalů křemene v zuhelnatělé rostlinné hmotě"
+msgstr "Micrograph of quartz crystals in carbonized plant matter"
+
+msgid "Křemen prorůstající zuhelnatělou třetihorní rostlinnou hmotu. Krystaly indikují hydrotermální podmínky po karbonizaci v důsledku pohřbení vulkanickým popelem; 10× zvětšeno."
+msgstr "Quartz growing through carbonized Tertiary plant matter. The crystals indicate hydrothermal conditions after carbonization caused by burial under volcanic ash; 10× magnification."
+
+msgid "Mikroskopický snímek křemene s fluidními inkluzemi"
+msgstr "Micrograph of quartz with fluid inclusions"
+
+msgid "Fluidní inkluze v hydrotermálním křemeni prorůstajícím zuhelnatělou rostlinnou hmotu. Terciér, střední Slovensko, 10× zvětšeno."
+msgstr "Fluid inclusions in hydrothermal quartz growing through carbonized plant matter. Tertiary, central Slovakia, 10× magnification."
+
+msgid "Mikroskopický detail kruhové fluidní inkluze v křemeni"
+msgstr "Microscopic detail of a round fluid inclusion in quartz"
+
+msgid "Fluidní inkluze v hydrotermálním křemeni prorůstajícím zuhelnatělou fosilní organickou hmotu. Střední Slovensko, terciér, 100× zvětšeno."
+msgstr "Fluid inclusion in hydrothermal quartz growing through carbonized fossil organic matter. Central Slovakia, Tertiary, 100× magnification."
+
 #~ msgid "Odborné zaměření"
 #~ msgstr "Areas of expertise"
 
@@ -381,13 +408,7 @@ msgstr "Error:"
 #~ "        uranonosných jílovců severočeské křídy po tektity z náhorní plošiny Bolaven v Laosu.\n"
 #~ "        Jedenáct let strávil v týmu neutronové aktivační analýzy Ústavu jaderné fyziky AV ČR v Řeži;\n"
 #~ "        dnes se stejnou pozorností věnuje obnově mokřadů v krajině, kde kdysi měřil poločasy rozpadu."
-#~ msgstr ""
-#~ "He studies how time and radiation write their story into rocks and minerals "
-#~ "— from uranium-bearing claystones of the North Bohemian Cretaceous to "
-#~ "tektites from the Bolaven Plateau in Laos. He spent eleven years with the "
-#~ "neutron activation analysis team at the Nuclear Physics Institute of the "
-#~ "Czech Academy of Sciences in Řež; today he brings the same care to restoring"
-#~ " wetlands in a landscape where he once measured half-lives."
+#~ msgstr "He studies how time and radiation write their story into rocks and minerals — from uranium-bearing claystones of the North Bohemian Cretaceous to tektites from the Bolaven Plateau in Laos. He spent eleven years with the neutron activation analysis team at the Nuclear Physics Institute of the Czech Academy of Sciences in Řež; today he brings the same care to restoring wetlands in a landscape where he once measured half-lives."
 
 #~ msgid "DATOVÁNÍ"
 #~ msgstr "DATING"
@@ -395,12 +416,8 @@ msgstr "Error:"
 #~ msgid "Jaderná geochemie"
 #~ msgstr "Nuclear geochemistry"
 
-#~ msgid ""
-#~ "Neutronová aktivační analýza, analýza štěpných stop U/Pu, gama spektrometrie"
-#~ " a U–Th–Pb datovací systémy."
-#~ msgstr ""
-#~ "Neutron activation analysis, U/Pu fission-track analysis, gamma spectrometry"
-#~ " and U–Th–Pb dating systems."
+#~ msgid "Neutronová aktivační analýza, analýza štěpných stop U/Pu, gama spektrometrie a U–Th–Pb datovací systémy."
+#~ msgstr "Neutron activation analysis, U/Pu fission-track analysis, gamma spectrometry and U–Th–Pb dating systems."
 
 #~ msgid "TERÉN"
 #~ msgstr "FIELD"
@@ -408,12 +425,8 @@ msgstr "Error:"
 #~ msgid "Mineralogie a gemologie"
 #~ msgstr "Mineralogy and gemology"
 
-#~ msgid ""
-#~ "Mikroskopie, refraktometrie, UV-fluorescence a XRF analýza minerálů, drahých"
-#~ " kamenů a kovů."
-#~ msgstr ""
-#~ "Microscopy, refractometry, UV fluorescence and XRF analysis of minerals, "
-#~ "gemstones and metals."
+#~ msgid "Mikroskopie, refraktometrie, UV-fluorescence a XRF analýza minerálů, drahých kamenů a kovů."
+#~ msgstr "Microscopy, refractometry, UV fluorescence and XRF analysis of minerals, gemstones and metals."
 
 #~ msgid "KOSMOCHEMIE"
 #~ msgstr "COSMOCHEMISTRY"
@@ -421,12 +434,8 @@ msgstr "Error:"
 #~ msgid "Impaktní krátery a tektity"
 #~ msgstr "Impact craters and tektites"
 
-#~ msgid ""
-#~ "Původ australasijských tektitů — gravimetrické a magnetické indikátory, "
-#~ "hledání mateřského kráteru."
-#~ msgstr ""
-#~ "Origin of Australasian tektites — gravimetric and magnetic indicators, the "
-#~ "search for the parent crater."
+#~ msgid "Původ australasijských tektitů — gravimetrické a magnetické indikátory, hledání mateřského kráteru."
+#~ msgstr "Origin of Australasian tektites — gravimetric and magnetic indicators, the search for the parent crater."
 
 #~ msgid "KRAJINA"
 #~ msgstr "LANDSCAPE"
@@ -434,12 +443,8 @@ msgstr "Error:"
 #~ msgid "Praktická ekologie"
 #~ msgstr "Applied ecology"
 
-#~ msgid ""
-#~ "Budování mokřadních biotopů, ekologické lesnictví a zemědělství v kontextu "
-#~ "klimatické změny."
-#~ msgstr ""
-#~ "Building wetland biotopes, ecological forestry and agriculture in the "
-#~ "context of climate change."
+#~ msgid "Budování mokřadních biotopů, ekologické lesnictví a zemědělství v kontextu klimatické změny."
+#~ msgstr "Building wetland biotopes, ecological forestry and agriculture in the context of climate change."
 
 #~ msgid "Kariéra"
 #~ msgstr "Career"
@@ -447,42 +452,26 @@ msgstr "Error:"
 #~ msgid "Doktorské studium — Univerzita Karlova, Praha"
 #~ msgstr "Doctoral studies — Charles University, Prague"
 
-#~ msgid ""
-#~ "Ústav geochemie, mineralogie a nerostných zdrojů, PřF UK. Disertace: "
-#~ "Radiační efekty v organické hmotě U-mineralizace."
-#~ msgstr ""
-#~ "Institute of Geochemistry, Mineralogy and Mineral Resources, Faculty of "
-#~ "Science. Dissertation: Radiation effects in the organic matter of "
-#~ "U-mineralization."
+#~ msgid "Ústav geochemie, mineralogie a nerostných zdrojů, PřF UK. Disertace: Radiační efekty v organické hmotě U-mineralizace."
+#~ msgstr "Institute of Geochemistry, Mineralogy and Mineral Resources, Faculty of Science. Dissertation: Radiation effects in the organic matter of U-mineralization."
 
 #~ msgid "Ústav jaderné fyziky AV ČR, Řež"
 #~ msgstr "Nuclear Physics Institute of the Czech Academy of Sciences, Řež"
 
-#~ msgid ""
-#~ "Neutronová aktivační analýza, ozářením indukovaná analýza štěpných stop "
-#~ "uranu a plutonia v mikročásticích, gama spektrometrie."
-#~ msgstr ""
-#~ "Neutron activation analysis, radiation-induced fission-track analysis of "
-#~ "uranium and plutonium in microparticles, gamma spectrometry."
+#~ msgid "Neutronová aktivační analýza, ozářením indukovaná analýza štěpných stop uranu a plutonia v mikročásticích, gama spektrometrie."
+#~ msgstr "Neutron activation analysis, radiation-induced fission-track analysis of uranium and plutonium in microparticles, gamma spectrometry."
 
 #~ msgid "Cabrha Team — mineralog, gemolog"
 #~ msgstr "Cabrha Team — mineralogist, gemologist"
 
-#~ msgid ""
-#~ "Mikroskopie, refraktometrie, UV-fluorescence, XRF analýza minerálů a kovů."
-#~ msgstr ""
-#~ "Microscopy, refractometry, UV fluorescence, XRF analysis of minerals and "
-#~ "metals."
+#~ msgid "Mikroskopie, refraktometrie, UV-fluorescence, XRF analýza minerálů a kovů."
+#~ msgstr "Microscopy, refractometry, UV fluorescence, XRF analysis of minerals and metals."
 
 #~ msgid "Přírodovědecká fakulta Masarykovy univerzity, Brno"
 #~ msgstr "Faculty of Science, Masaryk University, Brno"
 
-#~ msgid ""
-#~ "Junior researcher — příprava a modifikace materiálů, mikroanalytické "
-#~ "techniky EMP, LA-ICP-MS, μ-PIXE."
-#~ msgstr ""
-#~ "Junior researcher — preparation and modification of materials, "
-#~ "microanalytical techniques EMP, LA-ICP-MS, μ-PIXE."
+#~ msgid "Junior researcher — příprava a modifikace materiálů, mikroanalytické techniky EMP, LA-ICP-MS, μ-PIXE."
+#~ msgstr "Junior researcher — preparation and modification of materials, microanalytical techniques EMP, LA-ICP-MS, μ-PIXE."
 
 #~ msgid "DIAMO GEAM, Dolní Rožínka"
 #~ msgstr "DIAMO GEAM, Dolní Rožínka"
@@ -494,9 +483,7 @@ msgstr "Error:"
 #~ msgstr "Mgr. (M.Sc.) — Masaryk University, Brno"
 
 #~ msgid "Ústav geologických věd, obor geologie, mineralogie a geochemie."
-#~ msgstr ""
-#~ "Institute of Geological Sciences, field of geology, mineralogy and "
-#~ "geochemistry."
+#~ msgstr "Institute of Geological Sciences, field of geology, mineralogy and geochemistry."
 
 #~ msgid "Odkryv s vyznačenými zónami alterace organické hmoty"
 #~ msgstr "Outcrop with marked zones of organic-matter alteration"
@@ -520,8 +507,7 @@ msgstr "Error:"
 #~ msgstr "Quartz crystals — detail of a cluster"
 
 #~ msgid "Fluorescence minerálu pod UV lampou — týž kámen, jiné světlo"
-#~ msgstr ""
-#~ "Mineral fluorescence under a UV lamp — the same stone, different light"
+#~ msgstr "Mineral fluorescence under a UV lamp — the same stone, different light"
 
 #~ msgid "Rýžované zlato a granáty, měřítko ČGS"
 #~ msgstr "Panned gold and garnets, Czech Geological Survey scale"

@@ -24,7 +24,7 @@
   {% if out %}
     <div class="card">
       <strong>{% trans "Výsledek:" %}</strong>
-      <div>{{ out }} {% trans "rokov" %}</div>
+      <div>{{ out }} {% trans "let" %}</div>
       {% if out_ma %}<div>{{ out_ma|floatformat:3 }} Ma</div>{% endif %}
     </div>
   {% endif %}
@@ -58,7 +58,7 @@
     </div>
 
     <script>
-      const YEARS_LABEL = "{% trans 'rokov' %}";
+      const YEARS_LABEL = "{% trans 'let' %}";
       const samples = {{ samples|safe }};
       const pbTarget = {{ Pb_atoms|safe }};
 
